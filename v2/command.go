@@ -331,7 +331,9 @@ func NewStmt(text string, conn *Connection) *Stmt {
 	stmt.text = text
 	stmt._hasBLOB = false
 	stmt._hasLONG = false
-	stmt.disableBatchErrors = conn.DisableBatchErrors
+	if conn != nil {
+		stmt.disableBatchErrors = conn.DisableBatchErrors
+	}
 	// stmt.disableCompression = false
 	stmt.arrayBindCount = 0
 	stmt.scnForSnapshot = make([]int, 2)
